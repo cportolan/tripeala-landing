@@ -51,8 +51,8 @@ module.exports = {
     ],
     mapKicker: 'My map',
     mapTitle: 'Paint the world.',
-    mapText: 'Every country you visit gets marked on your globe. Want more detail? Open the country and mark exactly where you went.',
-    mapLevels: [['Country', 'Argentina, Brazil, Portugal…'], ['State or province', 'Or the whole province at once.'], ['City', 'Lisbon, Porto, Coimbra…'], ['Area', 'The neighborhood you stayed in.']],
+    mapText: 'Every country you visit gets painted on your globe, just by adding your trips. Spin it and see everywhere you have been.',
+    mapLevels: [['Visited', 'Countries from the trips you have taken.'], ['Planned', 'The ones on your upcoming trips.'], ['To discover', 'Everything still ahead.']],
     themesKicker: 'Themes',
     themesTitle: 'Make it yours.',
     themesText: 'Five themes so the app looks the way you like. Tap one and watch it change.',
@@ -63,9 +63,9 @@ module.exports = {
     perMonth: '/mo',
     popular: 'Most popular',
     plans: [
-      { name: 'Mochila', tag: 'Free', price: '0', items: ['2 active trips', 'Group of up to 2 people', 'Country map and up to 10 cities or areas', 'Offline, checklist and reminders'] },
-      { name: 'Valija', tag: 'Basic', price: '5', featured: true, items: ['Unlimited active trips', 'Groups of up to 6 people', 'Full map and global stats', 'All themes and full PDF export'] },
-      { name: 'Trotamundos', tag: 'Complete', price: '15', items: ['Everything in Valija', 'Groups of up to 12 people', 'Unlimited groups and 10 GB of attachments', 'Yearly and comparison stats'] }
+      { name: 'Mochila', tag: 'Free', price: '0', items: ['2 active trips', 'Group of up to 2 people', 'Country map and itinerary PDF', 'Offline, checklist and reminders'] },
+      { name: 'Valija', tag: 'Basic', price: '5', featured: true, items: ['Unlimited active trips', 'Groups of up to 6 people', 'Exact-amount splits and global stats', 'All themes and expenses PDF'] },
+      { name: 'Trotamundos', tag: 'Complete', price: '15', items: ['Everything in Valija', 'Groups of up to 12 people', 'Unlimited templates and 10 GB of attachments', '“Your year of travel”, your yearly recap'] }
     ],
     plansNote: 'Reference prices in US dollars. Each store charges in your local currency. Subscriptions renew automatically and can be cancelled anytime from Google Play or the App Store.',
     faqKicker: 'FAQ',
@@ -117,7 +117,7 @@ module.exports = {
     description: 'How the Tripeala app collects, uses, shares and protects your data.',
     intro: 'This policy explains what data the Tripeala app (the “App”) collects, what we use it for, who we share it with and what rights you have. We wrote it in plain language: if anything is unclear, email us.',
     summaryTitle: 'In short',
-    summary: ['We do not sell your data or show ads.', 'We do not access your phone\'s GPS location: you mark places on the map yourself.', 'We never see your card details: payments are processed by Google Play or the App Store.', 'You can download or delete your data and your account at any time.'],
+    summary: ['We do not sell your data or show ads.', 'We do not access your phone\'s GPS location: the map is built from the destinations you add.', 'We never see your card details: payments are processed by Google Play or the App Store.', 'You can download or delete your data and your account at any time.'],
     sections: [
       ['Data controller', `<p><strong>Tripeala</strong>, an independent project based in Argentina and the App's developer on Google Play and the App Store, is responsible for processing your data. Contact: <a href="mailto:{{email}}">{{email}}</a>.</p>`],
       ['What data we collect', `<div class="tbl"><table><thead><tr><th>Type</th><th>Data</th><th>Source</th></tr></thead><tbody>
@@ -125,7 +125,7 @@ module.exports = {
 <tr><td>Profile</td><td>Display name, optional photo or avatar, language, default currency, country of residence, theme and notification preferences.</td><td>You and your phone's region settings</td></tr>
 <tr><td>Trips and bookings</td><td>Destinations, dates, travelers, bookings, confirmation codes, notes, itineraries and packing lists.</td><td>You and your group</td></tr>
 <tr><td>Expenses</td><td>Amount, currency, category, date, description, who paid, how it is split and type of payment method (for example, cash or card). We never ask for card numbers or bank details.</td><td>You and your group</td></tr>
-<tr><td>Map places</td><td>Countries, states, cities or areas you mark as visited, planned or wished for, with optional year and notes.</td><td>You and your group</td></tr>
+<tr><td>Map places</td><td>Countries and cities from the destinations you add to your trips.</td><td>You and your group</td></tr>
 <tr><td>Attachments</td><td>Files you upload, such as vouchers, tickets or confirmations.</td><td>You and your group</td></tr>
 <tr><td>Subscription</td><td>Current plan, start and renewal dates, store and purchase identifier. We never receive card details.</td><td>Google Play, App Store and RevenueCat</td></tr>
 <tr><td>Technical data</td><td>Push notification token, phone model and operating system, App version, language and region, and error logs.</td><td>Your phone</td></tr>

@@ -52,8 +52,8 @@ module.exports = {
     ],
     mapKicker: 'Meu mapa',
     mapTitle: 'Pinte o mundo.',
-    mapText: 'Cada país que você visita fica marcado no seu globo. E se quiser mais detalhe, entre no país e marque exatamente por onde andou.',
-    mapLevels: [['País', 'Brasil, Argentina, Portugal…'], ['Estado ou província', 'Ou o estado inteiro de uma vez.'], ['Cidade', 'Lisboa, Porto, Coimbra…'], ['Bairro', 'Onde você ficou hospedado.']],
+    mapText: 'Cada país que você visita fica pintado no seu globo, só de registrar suas viagens. Gire e veja tudo o que já percorreu.',
+    mapLevels: [['Visitados', 'Os países das viagens que você já fez.'], ['Planejados', 'Os das suas próximas viagens.'], ['Por descobrir', 'Tudo o que ainda falta.']],
     themesKicker: 'Temas',
     themesTitle: 'Do seu jeito.',
     themesText: 'Cinco temas para o app ficar com a sua cara. Toque em um e veja como muda.',
@@ -64,9 +64,9 @@ module.exports = {
     perMonth: '/mês',
     popular: 'O mais escolhido',
     plans: [
-      { name: 'Mochila', tag: 'Grátis', price: '0', items: ['2 viagens ativas', 'Grupo de até 2 pessoas', 'Mapa de países e até 10 cidades ou bairros', 'Sem sinal, checklist e lembretes'] },
-      { name: 'Valija', tag: 'Básico', price: '5', featured: true, items: ['Viagens ativas ilimitadas', 'Grupos de até 6 pessoas', 'Mapa completo e estatísticas globais', 'Todos os temas e PDF completo'] },
-      { name: 'Trotamundos', tag: 'Completo', price: '15', items: ['Tudo do plano Valija', 'Grupos de até 12 pessoas', 'Grupos ilimitados e 10 GB de anexos', 'Estatísticas anuais e comparativas'] }
+      { name: 'Mochila', tag: 'Grátis', price: '0', items: ['2 viagens ativas', 'Grupo de até 2 pessoas', 'Mapa de países e PDF do roteiro', 'Sem sinal, checklist e lembretes'] },
+      { name: 'Valija', tag: 'Básico', price: '5', featured: true, items: ['Viagens ativas ilimitadas', 'Grupos de até 6 pessoas', 'Divisão por valores exatos e estatísticas globais', 'Todos os temas e PDF de gastos'] },
+      { name: 'Trotamundos', tag: 'Completo', price: '15', items: ['Tudo do plano Valija', 'Grupos de até 12 pessoas', 'Modelos ilimitados e 10 GB de anexos', '“Seu ano viajando”, o resumo do seu ano'] }
     ],
     plansNote: 'Preços de referência em dólares. Cada loja cobra na sua moeda local. A assinatura renova automaticamente e pode ser cancelada quando quiser no Google Play ou na App Store.',
     faqKicker: 'Perguntas',
@@ -118,7 +118,7 @@ module.exports = {
     description: 'Como o app Tripeala coleta, usa, compartilha e protege seus dados.',
     intro: 'Esta política explica quais dados o app Tripeala (o “App”) coleta, para que os usamos, com quem os compartilhamos e quais são os seus direitos. Escrevemos em linguagem simples: se algo não ficar claro, escreva para nós.',
     summaryTitle: 'Resumo',
-    summary: ['Não vendemos seus dados nem mostramos publicidade.', 'Não acessamos a localização GPS do seu celular: os lugares do mapa são marcados por você.', 'Não vemos os dados do seu cartão: os pagamentos são processados pelo Google Play ou pela App Store.', 'Você pode baixar ou excluir seus dados e sua conta quando quiser.'],
+    summary: ['Não vendemos seus dados nem mostramos publicidade.', 'Não acessamos a localização GPS do seu celular: o mapa é montado com os destinos que você registra.', 'Não vemos os dados do seu cartão: os pagamentos são processados pelo Google Play ou pela App Store.', 'Você pode baixar ou excluir seus dados e sua conta quando quiser.'],
     sections: [
       ['Controlador dos dados', `<p><strong>Tripeala</strong>, projeto independente com sede na República Argentina e desenvolvedor do App no Google Play e na App Store, é o controlador dos seus dados. Contato: <a href="mailto:{{email}}">{{email}}</a>.</p>`],
       ['Quais dados coletamos', `<div class="tbl"><table><thead><tr><th>Tipo</th><th>Dados</th><th>Origem</th></tr></thead><tbody>
@@ -126,7 +126,7 @@ module.exports = {
 <tr><td>Perfil</td><td>Nome de exibição, foto ou avatar opcional, idioma, moeda padrão, país de residência, tema e preferências de notificações.</td><td>Você e as configurações regionais do celular</td></tr>
 <tr><td>Viagens e reservas</td><td>Destinos, datas, viajantes, reservas, códigos de reserva, notas, roteiros e listas de bagagem.</td><td>Você e seu grupo</td></tr>
 <tr><td>Gastos</td><td>Valor, moeda, categoria, data, descrição, quem pagou, como é dividido e tipo de meio de pagamento (por exemplo, dinheiro ou cartão). Não pedimos números de cartão nem dados bancários.</td><td>Você e seu grupo</td></tr>
-<tr><td>Lugares do mapa</td><td>Países, estados, cidades ou regiões que você marca como visitados, planejados ou desejados, com ano e notas opcionais.</td><td>Você e seu grupo</td></tr>
+<tr><td>Lugares do mapa</td><td>Países e cidades dos destinos que você registra nas suas viagens.</td><td>Você e seu grupo</td></tr>
 <tr><td>Anexos</td><td>Arquivos que você envia, como vouchers, tickets ou confirmações.</td><td>Você e seu grupo</td></tr>
 <tr><td>Assinatura</td><td>Plano atual, datas de início e renovação, loja e identificador da compra. Não recebemos dados de cartões.</td><td>Google Play, App Store e RevenueCat</td></tr>
 <tr><td>Dados técnicos</td><td>Token para notificações push, modelo e sistema operacional do celular, versão do App, idioma e região, e registros de erros.</td><td>Seu celular</td></tr>
