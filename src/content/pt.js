@@ -5,7 +5,23 @@ module.exports = {
   lang: 'pt',
   htmlLang: 'pt-BR',
   label: 'Português',
-  paths: { home: 'pt/', terms: 'pt/termos/', privacy: 'pt/privacidade/', deletion: 'pt/excluir-conta/' },
+  paths: { home: 'pt/', terms: 'pt/termos/', privacy: 'pt/privacidade/', deletion: 'pt/excluir-conta/', invite: 'invite/pt/' },
+
+  invite: {
+    title: "Você recebeu um convite de viagem no Tripeala",
+    description: "Abra o convite para ver o roteiro, as reservas e os gastos da viagem, tudo no mesmo lugar.",
+    lead: "Alguém adicionou você ao grupo de viagem. Ao entrar, vocês veem as mesmas viagens, reservas e gastos.",
+    have: "Já tem o app?",
+    open: "Abrir o convite",
+    missing: "Ainda não tem?",
+    steps: ["Baixe o Tripeala no Google Play. É grátis.", "Volte à mensagem e toque no link de novo.", "Crie sua conta ou entre, e adicionamos você ao grupo."],
+    store: "Baixe no",
+    testing: "O Tripeala está em fase de teste. Se o Google Play não mostrar o app, peça a quem convidou você para incluir você como testador.",
+    ios: "Por enquanto o Tripeala está disponível só no Android. Guarde este link e abra em um celular Android.",
+    desktop: "Abra este link no seu celular para entrar no grupo.",
+    broken: "Falta uma parte deste link. Peça a quem convidou você para enviar de novo.",
+    expiry: "O convite vence em 7 dias."
+  },
 
   ui: {
     nav: { features: 'Recursos', plans: 'Planos', privacy: 'Privacidade' },

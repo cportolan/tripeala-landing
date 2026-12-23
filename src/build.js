@@ -9,13 +9,24 @@ const brandIcons = require('./icons.js');
 // Pegá cada link entre comillas. Lo que quede en null se muestra como "Muy pronto".
 const config = {
   links: {
-    playStore: null, // 'https://play.google.com/store/apps/details?id=app.tripeala'
+    playStore: null, // 'https://play.google.com/store/apps/details?id=com.tripeala.app'
     appStore: null, // 'https://apps.apple.com/app/idXXXXXXXXX'
     instagram: 'https://www.instagram.com/tripeala.app/',
     tiktok: null, // 'https://tiktok.com/@tripeala'
     threads: null, // 'https://threads.net/@tripeala'
     x: null, // 'https://x.com/tripeala'
     facebook: null // 'https://facebook.com/tripeala'
+  },
+  // App de Android que abre los enlaces de invitación (https://tripeala.com/invite/).
+  // Huellas SHA-256 de las claves que la firman: si falta una, en los teléfonos que usan esa clave
+  // el enlace abre la web en vez de la app.
+  android: {
+    package: 'com.tripeala.app',
+    fingerprints: [
+      '43:DA:60:FC:7C:82:EF:FB:2E:CF:FE:6B:97:65:47:4D:32:D9:9B:EB:C7:9A:C5:C6:7B:65:EC:10:A4:CA:A7:A2', // Google Play, clásica
+      'D3:07:44:8F:6B:9B:19:D4:4E:C7:55:42:E4:2B:9D:9C:4E:5F:25:81:47:E8:62:BF:D7:93:A9:46:B2:1F:A6:7B', // Google Play, poscuántica
+      'B0:EA:64:ED:F8:BA:3A:CA:32:88:6C:3E:89:8B:8D:84:A5:F1:2D:3E:95:DF:E2:94:1E:33:B3:92:F8:BD:2B:37' // Google Play, original (Android anteriores)
+    ]
   },
   handle: '@tripeala.app', // usuario que se muestra junto a las redes
   email: 'tripeala.app@gmail.com',
@@ -166,7 +177,7 @@ function seoTags(t, pageKey, { title, shareTitle = title, description }) {
   return tags.join('\n  ');
 }
 
-function layout(t, pageKey, { title, shareTitle, description, body, bodyClass = '' }) {
+function layout(t, pageKey, { title, shareTitle, description, body, bodyClass = '', head = '' }) {
   const p = t.paths[pageKey];
   const pre = prefixFor(p);
   const switcher = langs
@@ -198,7 +209,7 @@ function layout(t, pageKey, { title, shareTitle, description, body, bodyClass = 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${pre}assets/styles.css">
-  ${autoLang}
+  ${head}${autoLang}
   ${isHome ? `<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-loading')}catch(e){}})();</script>` : ''}
 </head>
 <body class="${bodyClass}">
@@ -363,6 +374,37 @@ function deletionPage(t) {
   return layout(t, 'deletion', { title: d.title, description: d.description, body: legalShell(t, d.title, inner) });
 }
 
+// Invitación a un grupo: https://tripeala.com/invite/?c=<token>. Con la app instalada, Android la
+// abre directo y esta página no se ve. assets/invite.js arma el botón y elige qué mostrar.
+function invitePage(t) {
+  const d = t.invite;
+  const playUrl = `https://play.google.com/store/apps/details?id=${config.android.package}`;
+  const body = `
+    <section class="invite" data-package="${config.android.package}"><div class="invite-card">
+      ${tri()}
+      <h1>${esc(d.title)}</h1>
+      <p class="lead">${esc(d.lead)}</p>
+      <p class="callout warn" data-show="broken" hidden>${esc(d.broken)}</p>
+      <p class="callout" data-show="ios" hidden>${esc(d.ios)}</p>
+      <p class="callout" data-show="desktop" hidden>${esc(d.desktop)}</p>
+      <div data-show="android" hidden>
+        <h2>${esc(d.have)}</h2>
+        <a class="btn" data-open href="#main">${esc(d.open)}${icons.arrow}</a>
+      </div>
+      <div data-show="download">
+        <h2>${esc(d.missing)}</h2>
+        <ol class="steps">${d.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+        <a class="store" href="${playUrl}" rel="noopener">${brand('play')}<span><small>${esc(d.store)}</small><b>Google Play</b></span></a>
+        ${config.links.playStore ? '' : `<p class="note">${esc(d.testing)}</p>`}
+      </div>
+      <p class="note">${esc(d.expiry)}</p>
+    </div></section>
+    <script src="${prefixFor(t.paths.invite)}assets/invite.js"></script>`;
+  // El enlace es personal: fuera de los buscadores y sin pasarlo a otros sitios.
+  const head = '<meta name="robots" content="noindex">\n  <meta name="referrer" content="no-referrer">';
+  return layout(t, 'invite', { title: `${d.title}`, description: d.description, body, head });
+}
+
 function write(rel, html) {
   const file = path.join(OUT, rel, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -381,13 +423,21 @@ for (const t of langs) {
   write(t.paths.terms, legalPage(t, 'terms'));
   write(t.paths.privacy, legalPage(t, 'privacy'));
   write(t.paths.deletion, deletionPage(t));
+  write(t.paths.invite, invitePage(t));
 }
 
 fs.writeFileSync(path.join(OUT, 'assets', 'site.webmanifest'), JSON.stringify({ name: 'tripeala', short_name: 'tripeala', start_url: '../', display: 'browser', background_color: '#FFF7F0', theme_color: '#FFF7F0', icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }, null, 2));
 
+// Le confirma a Android que la app y la web son del mismo dueño (App Links).
+fs.mkdirSync(path.join(OUT, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(OUT, '.well-known', 'assetlinks.json'), JSON.stringify([{
+  relation: ['delegate_permission/common.handle_all_urls'],
+  target: { namespace: 'android_app', package_name: config.android.package, sha256_cert_fingerprints: config.android.fingerprints }
+}], null, 2) + '\n');
+
 // Sitemap y robots.txt: necesitan la dirección pública
 if (BASE) {
-  const urls = Object.keys(langs[0].paths).flatMap((key) => langs.map((t) => `  <url><loc>${BASE + t.paths[key]}</loc>${langs.map((l) => `<xhtml:link rel="alternate" hreflang="${l.htmlLang || l.lang}" href="${BASE + l.paths[key]}"/>`).join('')}</url>`));
+  const urls = Object.keys(langs[0].paths).filter((key) => key !== 'invite').flatMap((key) => langs.map((t) => `  <url><loc>${BASE + t.paths[key]}</loc>${langs.map((l) => `<xhtml:link rel="alternate" hreflang="${l.htmlLang || l.lang}" href="${BASE + l.paths[key]}"/>`).join('')}</url>`));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
 } else {

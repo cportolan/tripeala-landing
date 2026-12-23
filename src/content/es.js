@@ -4,7 +4,23 @@
 module.exports = {
   lang: 'es',
   label: 'Español',
-  paths: { home: '', terms: 'terminos/', privacy: 'privacidad/', deletion: 'eliminar-cuenta/' },
+  paths: { home: '', terms: 'terminos/', privacy: 'privacidad/', deletion: 'eliminar-cuenta/', invite: 'invite/' },
+
+  invite: {
+    title: "Te invitaron a un viaje en Tripeala",
+    description: "Abrí la invitación para ver el itinerario, las reservas y los gastos del viaje, todos en el mismo lugar.",
+    lead: "Alguien te sumó a su grupo de viaje. Al unirte, ven los mismos viajes, reservas y gastos.",
+    have: "¿Ya tenés la app?",
+    open: "Abrir la invitación",
+    missing: "¿Todavía no la tenés?",
+    steps: ["Descargá Tripeala desde Google Play. Es gratis.", "Volvé al mensaje y tocá de nuevo el enlace.", "Creá tu cuenta o entrá, y te sumamos al grupo."],
+    store: "Descargala en",
+    testing: "Tripeala está en etapa de prueba. Si Google Play no te la muestra, pedile a quien te invitó que te sume como probador.",
+    ios: "Por ahora Tripeala está disponible solo en Android. Guardá este enlace y abrilo desde un teléfono Android.",
+    desktop: "Abrí este enlace desde tu teléfono para unirte al grupo.",
+    broken: "A este enlace le falta una parte. Pedile a quien te invitó que te lo mande de nuevo.",
+    expiry: "La invitación vence a los 7 días."
+  },
 
   ui: {
     nav: { features: 'Funciones', plans: 'Planes', privacy: 'Privacidad' },

@@ -4,7 +4,23 @@
 module.exports = {
   lang: 'en',
   label: 'English',
-  paths: { home: 'en/', terms: 'en/terms/', privacy: 'en/privacy/', deletion: 'en/delete-account/' },
+  paths: { home: 'en/', terms: 'en/terms/', privacy: 'en/privacy/', deletion: 'en/delete-account/', invite: 'invite/en/' },
+
+  invite: {
+    title: "You're invited to a trip on Tripeala",
+    description: "Open the invitation to see the trip's itinerary, bookings and expenses, all in one place.",
+    lead: "Someone added you to their travel group. Once you join, you all see the same trips, bookings and expenses.",
+    have: "Already have the app?",
+    open: "Open the invitation",
+    missing: "Don't have it yet?",
+    steps: ["Download Tripeala from Google Play. It's free.", "Go back to the message and tap the link again.", "Create your account or sign in, and we'll add you to the group."],
+    store: "Get it on",
+    testing: "Tripeala is currently in testing. If Google Play doesn't show it to you, ask the person who invited you to add you as a tester.",
+    ios: "For now, Tripeala is only available on Android. Save this link and open it on an Android phone.",
+    desktop: "Open this link on your phone to join the group.",
+    broken: "Part of this link is missing. Ask the person who invited you to send it again.",
+    expiry: "The invitation expires after 7 days."
+  },
 
   ui: {
     nav: { features: 'Features', plans: 'Plans', privacy: 'Privacy' },

@@ -342,6 +342,19 @@ th{background:var(--soft);font-size:13px;letter-spacing:.04em}
 .legal-hero{background:linear-gradient(180deg,var(--soft),var(--bg))}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 
+/* ---------- Invitación ---------- */
+.invite{padding:40px var(--gutter-r) 72px var(--gutter-l);background:linear-gradient(180deg,var(--soft),var(--bg))}
+.invite-card{max-width:560px;margin-inline:auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(24px,6vw,44px)}
+.invite-card>.tri{width:60px;height:60px;display:block;margin-bottom:18px}
+.invite h1{font-size:clamp(30px,7vw,42px);letter-spacing:-.035em;line-height:1.08;margin:0 0 12px}
+.invite .lead{font-size:17px;color:var(--muted);margin:0}
+.invite h2{font-size:18px;letter-spacing:-.01em;margin:30px 0 12px}
+.invite .steps{margin:0 0 20px}
+.invite .btn{width:100%;justify-content:center}
+.invite .btn svg{width:20px;height:20px}
+.invite .note{text-align:left;font-size:14px;color:var(--muted);margin:16px 0 0}
+.invite [hidden]{display:none}
+
 /* ---------- Pantalla de carga (home) ---------- */
 #loader{display:none}
 html.is-loading,html.is-loading body{overflow:hidden}

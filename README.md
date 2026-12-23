@@ -17,6 +17,9 @@ Sitio estático en español, portugués e inglés con página principal, términ
 | Términos | `/terminos/` | `/pt/termos/` | `/en/terms/` |
 | Privacidad | `/privacidad/` | `/pt/privacidade/` | `/en/privacy/` |
 | Eliminar cuenta | `/eliminar-cuenta/` | `/pt/excluir-conta/` | `/en/delete-account/` |
+| Invitación (`?c=<token>`) | `/invite/` | `/invite/pt/` | `/invite/en/` |
+
+Las invitaciones cuelgan todas de `/invite` porque esa es la ruta que abre la app de Android (`intentFilters` en su `app.json`). `docs/.well-known/assetlinks.json` lo autoriza: sale de `config.android` en `src/build.js`.
 
 La raíz detecta el idioma del navegador la primera vez (pt → `/pt/`, otro que no sea español → `/en/`) y recuerda la elección del selector.
 
