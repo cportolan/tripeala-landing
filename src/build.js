@@ -25,7 +25,8 @@ const config = {
     fingerprints: [
       '43:DA:60:FC:7C:82:EF:FB:2E:CF:FE:6B:97:65:47:4D:32:D9:9B:EB:C7:9A:C5:C6:7B:65:EC:10:A4:CA:A7:A2', // Google Play, clásica
       'D3:07:44:8F:6B:9B:19:D4:4E:C7:55:42:E4:2B:9D:9C:4E:5F:25:81:47:E8:62:BF:D7:93:A9:46:B2:1F:A6:7B', // Google Play, poscuántica
-      'B0:EA:64:ED:F8:BA:3A:CA:32:88:6C:3E:89:8B:8D:84:A5:F1:2D:3E:95:DF:E2:94:1E:33:B3:92:F8:BD:2B:37' // Google Play, original (Android anteriores)
+      'B0:EA:64:ED:F8:BA:3A:CA:32:88:6C:3E:89:8B:8D:84:A5:F1:2D:3E:95:DF:E2:94:1E:33:B3:92:F8:BD:2B:37', // Google Play, original (Android anteriores)
+      'C1:20:11:98:6D:4B:F4:F5:E6:5E:B9:A3:7F:06:3F:39:81:F6:34:FF:2C:EF:5B:35:39:D3:7D:22:5D:1E:52:71' // EAS, para las compilaciones de prueba
     ]
   },
   handle: '@tripeala.app', // usuario que se muestra junto a las redes
