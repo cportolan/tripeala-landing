@@ -21,7 +21,7 @@ const config = {
   email: 'tripeala.app@gmail.com',
   // Dirección pública del sitio. Sin ella no salen canonical, sitemap ni la vista previa al compartir.
   siteUrl: process.env.SITE_URL || 'https://tripeala.com/',
-  updated: { es: '22 de diciembre de 2026', pt: '22 de dezembro de 2026', en: 'December 22, 2026' },
+  updated: { es: '23 de diciembre de 2026', pt: '23 de dezembro de 2026', en: 'December 23, 2026' },
   isDraft: false // false oculta el aviso de "borrador" en las páginas legales
 };
 // ---------------------------------------------------------------------
